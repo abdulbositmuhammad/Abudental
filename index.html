@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Abdulbosit Muhammad — Ilhom Dental Klinik</title>
+  <style>
+    :root {
+      --bg: #f4f8fa;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --border: #e2e8f0;
+      --open: #15803d;
+      --open-bg: #dcfce7;
+      --closed: #b91c1c;
+      --closed-bg: #fee2e2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px 14px 90px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .profile {
+      text-align: center;
+    }
+
+    .avatar-wrap {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--accent-soft);
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .upload-btn {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 21px;
+    }
+
+    .role {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .bio {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .price-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .price-val {
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .status-open {
+      background: var(--open-bg);
+      color: var(--open);
+    }
+
+    .status-closed {
+      background: var(--closed-bg);
+      color: var(--closed);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--card);
+      border-radius: 16px;
+      max-width: 460px;
+      width: 100%;
+      padding: 18px;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      z-index: 20;
+    }
+
+    .sticky-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btn-uz" onclick="setLang('uz')">O'Z</button>
+        <button class="lang-btn" id="btn-ru" onclick="setLang('ru')">RU</button>
+      </div>
+    </div>
+
+    <div class="card profile">
+      <div class="avatar-wrap" id="avatarWrap">AM</div>
+      <label class="upload-btn" for="photoInput" id="uploadLabel">Rasmni yuklash</label>
+      <input type="file" id="photoInput" accept="image/*" style="display:none" />
+      <h1 id="docName">Abdulbosit Muhammad</h1>
+      <div class="role" id="docRole">Stomatolog • 3 yillik tajriba</div>
+      <p class="bio" id="docBio">Samarqand Davlat Tibbiyot Universiteti bitiruvchisi. Ilhom Dental Klinik (Qo‘qon).</p>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="tel:+998938817737" id="callBtn">Qo'ng'iroq</a>
+      <a class="btn btn-secondary" href="https://t.me/Abdulbosit_Muhammad" target="_blank" rel="noopener" id="tgBtn">Telegram</a>
+    </div>
+
+    <div class="card">
+      <h2 id="pricesTitle">Narxlar ro'yxati</h2>
+      <div id="pricesList"></div>
+    </div>
+
+    <div class="card">
+      <h2 id="eduTitle">Diplom va ma'lumot</h2>
+      <p id="eduText" style="margin:0 0 12px; color:var(--muted); font-size:14px;">
+        Samarqand Davlat Tibbiyot Universiteti — Stomatologiya (Bakalavr).
+      </p>
+      <button class="btn btn-secondary" style="width:100%" onclick="openModal()" id="diplomaBtn">
+        Diplom ma'lumotlarini ko'rish
+      </button>
+    </div>
+
+    <div class="card">
+      <h2 id="locTitle">Manzil va ish vaqti</h2>
+      <div id="openStatus" class="status-badge"></div>
+      <p id="addrText" style="margin:0 0 6px; font-size:14px;">
+        <strong>Ilhom Dental Klinik</strong> — Qo‘qon shahar, Navbahor 80 (Mo‘ljal: Qo‘qon Yangibozor).
+      </p>
+      <p id="hoursText" style="margin:0 0 12px; color:var(--muted); font-size:14px;">
+        Ish vaqti: Har kuni 09:00 – 20:00
+      </p>
+      <a class="btn btn-primary" href="https://yandex.ru/maps/-/CXX1N8LJ" target="_blank" rel="noopener" id="mapBtn">
+        Xaritada ochish (Yandex Maps)
+      </a>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="diplomaModal" onclick="closeModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h2 id="modalTitle">Diplom ma'lumotlari</h2>
+      <p id="modalBody" style="font-size:14px; color:var(--muted);">
+        Oliygoh: Samarqand Davlat Tibbiyot Universiteti<br/>
+        Yo‘nalish: Stomatologiya (Bakalavr)<br/>
+        Kvalifikatsiya: Umumiy stomatolog shifokori
+      </p>
+      <button class="btn btn-primary" style="width:100%" onclick="closeModal()">Yopish</button>
+    </div>
+  </div>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <a class="btn btn-primary" href="tel:+998938817737" id="stickyCall">Qo'ng'iroq</a>
+      <a class="btn btn-secondary" href="https://t.me/Abdulbosit_Muhammad" target="_blank" rel="noopener" id="stickyTg">Telegram</a>
+    </div>
+  </div>
+
+  <script>
+    const data = {
+      uz: {
+        role: "Stomatolog • 3 yillik tajriba",
+        bio: "Samarqand Davlat Tibbiyot Universiteti bitiruvchisi. Ilhom Dental Klinik (Qo‘qon).",
+        upload: "Rasmni yuklash",
+        call: "Qo'ng'iroq",
+        tg: "Telegram",
+        pricesTitle: "Narxlar ro'yxati",
+        prices: [
+          ["Konsultatsiya", "Bepul"],
+          ["Tish nervini olish", "150 000 – 200 000 so'm"],
+          ["Plomba", "200 000 – 250 000 so'm"],
+          ["Tish olish", "150 000 – 300 000 so'm"],
+          ["Tish qo'yish", "200 000 – 1 000 000 so'm"]
+        ],
+        eduTitle: "Diplom va ma'lumot",
+        eduText: "Samarqand Davlat Tibbiyot Universiteti — Stomatologiya (Bakalavr).",
+        diplomaBtn: "Diplom ma'lumotlarini ko'rish",
+        modalTitle: "Diplom ma'lumotlari",
+        modalBody: "Oliygoh: Samarqand Davlat Tibbiyot Universiteti<br/>Yo‘nalish: Stomatologiya (Bakalavr)<br/>Kvalifikatsiya: Umumiy stomatolog shifokori",
+        locTitle: "Manzil va ish vaqti",
+        addrText: "<strong>Ilhom Dental Klinik</strong> — Qo‘qon shahar, Navbahor 80 (Mo‘ljal: Qo‘qon Yangibozor).",
+        hoursText: "Ish vaqti: Har kuni 09:00 – 20:00",
+        mapBtn: "Xaritada ochish (Yandex Maps)",
+        openNow: "Hozir ochiq (09:00–20:00)",
+        closedNow: "Hozir yopiq (09:00–20:00)"
+      },
+      ru: {
+        role: "Стоматолог • Опыт 3 года",
+        bio: "Выпускник Самаркандского государственного медицинского университета. Ilhom Dental Klinik (Коканд).",
+        upload: "Загрузить фото",
+        call: "Позвонить",
+        tg: "Telegram",
+        pricesTitle: "Прайс-лист",
+        prices: [
+          ["Консультация", "Бесплатно"],
+          ["Удаление нерва зуба", "150 000 – 200 000 сум"],
+          ["Пломба", "200 000 – 250 000 сум"],
+          ["Удаление зуба", "150 000 – 300 000 сум"],
+          ["Протезирование / установка зуба", "200 000 – 1 000 000 сум"]
+        ],
+        eduTitle: "Диплом и образование",
+        eduText: "Самаркандский государственный медицинский университет — Стоматология (Бакалавр).",
+        diplomaBtn: "Посмотреть данные диплома",
+        modalTitle: "Данные диплома",
+        modalBody: "ВУЗ: Самаркандский государственный медицинский университет<br/>Направление: Стоматология (Бакалавр)<br/>Квалификация: Врач-стоматолог общей практики",
+        locTitle: "Адрес и график работы",
+        addrText: "<strong>Ilhom Dental Klinik</strong> — г. Коканд, ул. Навбахор, 80 (Ориентир: Коканд Янгибозор).",
+        hoursText: "График работы: Ежедневно 09:00 – 20:00",
+        mapBtn: "Открыть на карте (Yandex Maps)",
+        openNow: "Сейчас открыто (09:00–20:00)",
+        closedNow: "Сейчас закрыто (09:00–20:00)"
+      }
+    };
+
+    let currentLang = "uz";
+
+    function renderPrices() {
+      const list = document.getElementById("pricesList");
+      list.innerHTML = data[currentLang].prices
+        .map(([name, val]) => `<div class="price-row"><span>${name}</span><span class="price-val">${val}</span></div>`)
+        .join("");
+    }
+
+    function renderStatus() {
+      const now = new Date();
+      const tashkentTime = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Tashkent" }));
+      const hour = tashkentTime.getHours();
+      const isOpen = hour >= 9 && hour < 20;
+      const badge = document.getElementById("openStatus");
+      badge.textContent = isOpen ? data[currentLang].openNow : data[currentLang].closedNow;
+      badge.className = "status-badge " + (isOpen ? "status-open" : "status-closed");
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("btn-uz").classList.toggle("active", lang === "uz");
+      document.getElementById("btn-ru").classList.toggle("active", lang === "ru");
+
+      const d = data[lang];
+      document.getElementById("docRole").textContent = d.role;
+      document.getElementById("docBio").textContent = d.bio;
+      document.getElementById("uploadLabel").textContent = d.upload;
+      document.getElementById("callBtn").textContent = d.call;
+      document.getElementById("tgBtn").textContent = d.tg;
+      document.getElementById("stickyCall").textContent = d.call;
+      document.getElementById("stickyTg").textContent = d.tg;
+      document.getElementById("pricesTitle").textContent = d.pricesTitle;
+      document.getElementById("eduTitle").textContent = d.eduTitle;
+      document.getElementById("eduText").textContent = d.eduText;
+      document.getElementById("diplomaBtn").textContent = d.diplomaBtn;
+      document.getElementById("modalTitle").textContent = d.modalTitle;
+      document.getElementById("modalBody").innerHTML = d.modalBody;
+      document.getElementById("locTitle").textContent = d.locTitle;
+      document.getElementById("addrText").innerHTML = d.addrText;
+      document.getElementById("hoursText").textContent = d.hoursText;
+      document.getElementById("mapBtn").textContent = d.mapBtn;
+
+      renderPrices();
+      renderStatus();
+    }
+
+    function openModal() {
+      document.getElementById("diplomaModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("diplomaModal").classList.remove("open");
+    }
+
+    const savedPhoto = localStorage.getItem("doctor_avatar_photo");
+    if (savedPhoto) {
+      document.getElementById("avatarWrap").innerHTML = `<img src="${savedPhoto}" alt="Abdulbosit Muhammad" />`;
+    }
+
+    document.getElementById("photoInput").addEventListener("change", function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const result = ev.target.result;
+        localStorage.setItem("doctor_avatar_photo", result);
+        document.getElementById("avatarWrap").innerHTML = `<img src="${result}" alt="Abdulbosit Muhammad" />`;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    setLang("uz");
+  </script>
+</body>
+</html>
